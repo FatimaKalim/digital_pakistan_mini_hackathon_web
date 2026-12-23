@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Feature 3 — Culture Connect Challenge Styles
+   ========================================================================== */
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.15rem 1.65rem;
+}
+
+.challenge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(27, 67, 50, 0.08);
+  transition: transform 240ms var(--ease-editorial),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.challenge-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(27, 67, 50, 0.25);
+  box-shadow: 0 14px 40px rgba(27, 67, 50, 0.13);
+}
+
+.challenge-card.is-completed {
+  border-top: 3px solid var(--emerald-800);
+}
+
+.challenge-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.challenge-card__title {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--ink-900);
+}
+
+.challenge-card__sub {
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--terracotta-700);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.challenge-card__desc {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-600);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.challenge-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(27, 67, 50, 0.1);
+  font-size: var(--text-xs);
+  color: var(--ink-500);
+}
+
+/* Active Quiz Runner — Frosted Glass Folder Panel */
+.quiz-shell {
+  max-width: 820px;
+  margin-inline: auto;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(27, 67, 50, 0.08);
+  overflow: hidden;
+}
+
+.quiz-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: rgba(27, 67, 50, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.quiz-shell__body {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.quiz-clue-box {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(190, 155, 96, 0.36);
+  border-left: 3px solid var(--gold-600);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.06);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--emerald-900);
+}
+
+.quiz-fact-box {
+  margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-size: var(--text-sm);
+  color: var(--ink-700);
+}
+
+.quiz-fact-box strong {
+  color: var(--terracotta-700);
+}
+
+.results-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.result-stat-box {
+  padding: var(--space-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+}
+
+.result-stat-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--emerald-800);
+  line-height: 1.1;
+}
+
+.result-stat-box span {
+  font-size: var(--text-xs);
+  color: var(--ink-600);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 1024px) {
+  .challenge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

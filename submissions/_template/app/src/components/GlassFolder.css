@@ -1,0 +1,670 @@
+/* ==========================================================================
+   Glassmorphism Folder Cards — inspired by @kedhareswer/components/glass-folder-cards
+   Frosted-glass folders that assemble on scroll, lean toward the pointer,
+   and open to fan out their inner files as clickable items.
+   Crafted with Brex / Raycast hairline borders & paired outer+inset shadows.
+   ========================================================================== */
+
+/* Signature subtle dotted desk backdrop behind folder grids */
+.dotted-desk {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-image: radial-gradient(rgba(27, 67, 50, 0.1) 1.05px, transparent 1.35px);
+  background-size: 22px 22px;
+  box-shadow: 0 8px 32px rgba(27, 67, 50, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.dotted-desk--dark {
+  background-color: rgba(11, 30, 22, 0.42);
+  border-color: rgba(200, 169, 107, 0.18);
+  background-image: radial-gradient(rgba(249, 246, 240, 0.13) 1.05px, transparent 1.35px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.desk-hint {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.desk-hint--light {
+  color: rgba(249, 246, 240, 0.64);
+}
+
+/* Folder card root */
+.glass-folder {
+  --gf-rx: 0deg;
+  --gf-ry: 0deg;
+  --gf-mx: 50%;
+  --gf-my: 24%;
+  --gf-delay: 0ms;
+
+  /* Light (Milk Glass) default palette */
+  --gf-back: linear-gradient(160deg, rgba(226, 220, 208, 0.88), rgba(207, 200, 187, 0.78));
+  --gf-back-border: rgba(31, 29, 26, 0.12);
+  --gf-front-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(249, 246, 240, 0.64) 55%,
+    rgba(241, 236, 226, 0.76) 100%
+  );
+  --gf-front-border: rgba(255, 255, 255, 0.86);
+  --gf-outer-border: rgba(27, 67, 50, 0.14);
+  --gf-text: var(--ink-900);
+  --gf-muted: var(--ink-600);
+  --gf-accent: var(--terracotta-700);
+  --gf-tab-text: var(--emerald-900);
+  --gf-file-bg: rgba(255, 255, 255, 0.94);
+  --gf-file-border: rgba(27, 67, 50, 0.12);
+  --gf-shadow:
+    0 18px 38px -18px rgba(16, 42, 31, 0.22),
+    0 4px 12px -4px rgba(16, 42, 31, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(27, 67, 50, 0.06);
+
+  position: relative;
+  perspective: 1100px;
+  padding-top: 26px; /* room for physical folder tab */
+  opacity: 0;
+  transform: translateY(22px) scale(0.975);
+  transition:
+    opacity 540ms var(--ease-editorial) var(--gf-delay),
+    transform 620ms var(--ease-editorial) var(--gf-delay);
+}
+
+.glass-folder.is-appeared {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.glass-folder:hover {
+  z-index: 10;
+}
+
+.glass-folder.is-open {
+  z-index: 30;
+}
+
+/* Smoked Glass dark variant */
+.glass-folder--dark {
+  --gf-back: linear-gradient(160deg, rgba(16, 42, 31, 0.9), rgba(9, 24, 18, 0.92));
+  --gf-back-border: rgba(200, 169, 107, 0.3);
+  --gf-front-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(19, 48, 36, 0.62) 48%,
+    rgba(11, 29, 22, 0.78) 100%
+  );
+  --gf-front-border: rgba(255, 248, 226, 0.28);
+  --gf-outer-border: rgba(200, 169, 107, 0.28);
+  --gf-text: #f9f6f0;
+  --gf-muted: rgba(249, 246, 240, 0.8);
+  --gf-accent: #dfc17f;
+  --gf-tab-text: #e9d19a;
+  --gf-file-bg: rgba(16, 42, 31, 0.94);
+  --gf-file-border: rgba(200, 169, 107, 0.34);
+  --gf-shadow:
+    0 22px 46px -18px rgba(0, 0, 0, 0.55),
+    0 6px 14px -4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 248, 226, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.glass-folder__stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--gf-rx)) rotateY(var(--gf-ry));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.glass-folder:hover .glass-folder__stage {
+  transform: rotateX(var(--gf-rx)) rotateY(var(--gf-ry)) translateY(-4px);
+}
+
+/* Backplate + sculpted folder tab */
+.glass-folder__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: var(--gf-back);
+  border: 1px solid var(--gf-back-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Auto-sized sculpted folder tab hugging its label text cleanly */
+.glass-folder__tab-label {
+  position: absolute;
+  top: -24px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  width: fit-content;
+  max-width: calc(100% - 92px);
+  padding: 0 0.85rem;
+  height: 29px;
+  background: var(--gf-back);
+  border: 1px solid var(--gf-back-border);
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--gf-tab-text);
+  white-space: nowrap;
+}
+
+.glass-folder__tab-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-folder--tab-left .glass-folder__tab-label {
+  left: 0;
+}
+
+.glass-folder--tab-right .glass-folder__tab-label {
+  right: 0;
+}
+
+.glass-folder__tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gf-accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.glass-folder--dark .glass-folder__tab-dot {
+  box-shadow: 0 0 0 2px rgba(200, 169, 107, 0.25);
+}
+
+/* Explored stamp or corner badge */
+.glass-folder__stamp,
+.glass-folder__corner-badge {
+  position: absolute;
+  top: -20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
+.glass-folder--tab-left .glass-folder__stamp,
+.glass-folder--tab-left .glass-folder__corner-badge {
+  right: 8px;
+}
+
+.glass-folder--tab-right .glass-folder__stamp,
+.glass-folder--tab-right .glass-folder__corner-badge {
+  left: 8px;
+}
+
+.glass-folder__stamp {
+  background: rgba(27, 67, 50, 0.94);
+  color: #f9f6f0;
+  border: 1px solid rgba(217, 190, 131, 0.8);
+  box-shadow: 0 4px 12px -4px rgba(16, 42, 31, 0.4);
+}
+
+.glass-folder__corner-badge {
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--terracotta-800);
+  border: 1px solid rgba(153, 73, 48, 0.25);
+}
+
+.glass-folder--dark .glass-folder__corner-badge {
+  background: rgba(200, 169, 107, 0.16);
+  color: #f0d79d;
+  border: 1px solid rgba(200, 169, 107, 0.4);
+}
+
+/* Inner pocket holding photo sheet & fanned files */
+.glass-folder__pocket {
+  position: relative;
+  height: 118px;
+  margin: 10px 10px -22px;
+  border-radius: 13px 13px 4px 4px;
+  z-index: 1;
+  transition: transform 340ms var(--ease-editorial);
+}
+
+.glass-folder__pocket.has-files {
+  height: 126px;
+}
+
+.glass-folder__pocket--compact {
+  height: 22px;
+  margin-bottom: -14px;
+}
+
+.glass-folder__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px 12px 4px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 8px 20px -10px rgba(16, 42, 31, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+}
+
+.glass-folder__sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 540ms var(--ease-editorial);
+}
+
+.glass-folder__sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 42, 31, 0.04) 40%, rgba(16, 42, 31, 0.32) 100%);
+  pointer-events: none;
+}
+
+.glass-folder:hover .glass-folder__sheet--photo {
+  transform: translateY(-10px) scale(1.015);
+}
+
+.glass-folder:hover .glass-folder__sheet--photo img {
+  transform: scale(1.05);
+}
+
+.glass-folder.is-open .glass-folder__sheet--photo {
+  transform: translateY(-16px) scale(0.985);
+}
+
+/* Curated generative glass art sheets (when no image is passed) */
+.gf-art--aurora {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(37, 90, 67, 0.72), transparent 58%),
+    radial-gradient(circle at 80% 70%, rgba(190, 155, 96, 0.72), transparent 55%),
+    linear-gradient(135deg, #d7e5dc 0%, #ede6d6 100%);
+}
+
+.gf-art--ember {
+  background:
+    radial-gradient(circle at 26% 32%, rgba(153, 73, 48, 0.72), transparent 58%),
+    radial-gradient(circle at 78% 72%, rgba(190, 155, 96, 0.65), transparent 58%),
+    linear-gradient(135deg, #3c1e16 0%, #7c3a25 55%, #162e23 100%);
+}
+
+.gf-art--verdant {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(217, 190, 131, 0.45), transparent 56%),
+    radial-gradient(circle at 75% 80%, rgba(51, 115, 86, 0.78), transparent 60%),
+    linear-gradient(135deg, #0d231a 0%, #1d4a36 60%, #2f6b50 100%);
+}
+
+.gf-art--dusk {
+  background:
+    radial-gradient(circle at 20% 24%, rgba(166, 130, 73, 0.58), transparent 58%),
+    radial-gradient(circle at 82% 76%, rgba(124, 58, 37, 0.55), transparent 58%),
+    linear-gradient(135deg, #1b4332 0%, #2c3531 55%, #664b2c 100%);
+}
+
+.gf-art--none {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(227, 220, 206, 0.55));
+}
+
+/* Elevate pocket cleanly above front flap & top badge when open */
+.glass-folder.is-open .glass-folder__pocket {
+  z-index: 25;
+}
+
+.glass-folder.is-open .glass-folder__sheet--photo,
+.glass-folder.is-open .glass-folder__sheet--art {
+  filter: brightness(0.84) saturate(0.92);
+}
+
+/* Fanned interactive inner file sheets */
+.glass-folder__files {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.glass-folder__file {
+  --gf-file-i: 0;
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.52rem 0.75rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(27, 67, 50, 0.16);
+  box-shadow:
+    0 14px 28px -12px rgba(16, 42, 31, 0.34),
+    0 2px 6px -2px rgba(16, 42, 31, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  color: var(--gf-text);
+  font-size: 0.76rem;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(20px) scale(0.94);
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gf-file-i) * 40ms),
+    opacity 260ms ease calc(var(--gf-file-i) * 40ms),
+    border-color 180ms ease;
+}
+
+.glass-folder--dark .glass-folder__file {
+  background: rgba(16, 42, 31, 0.97);
+  border-color: rgba(200, 169, 107, 0.4);
+  box-shadow:
+    0 14px 28px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 248, 226, 0.24);
+}
+
+/* On hover peek the top file gently out of the folder */
+.glass-folder:hover:not(.is-open) .glass-folder__file:first-child {
+  opacity: 0.94;
+  transform: translateY(-10px) rotate(-0.8deg) scale(0.97);
+}
+
+/* When opened, fan all 3 files cleanly above the glass flap with zero overlap */
+.glass-folder.is-open .glass-folder__files {
+  pointer-events: auto;
+  z-index: 30;
+  transform: translateZ(32px);
+}
+
+.glass-folder.is-open .glass-folder__file {
+  opacity: 1;
+}
+
+.glass-folder.is-open .glass-folder__file:nth-child(1) {
+  transform: translateY(-106px) rotate(-0.8deg) scale(1);
+}
+.glass-folder.is-open .glass-folder__file:nth-child(2) {
+  transform: translateY(-54px) rotate(0.6deg) scale(1);
+}
+.glass-folder.is-open .glass-folder__file:nth-child(3) {
+  transform: translateY(-2px) rotate(-0.3deg) scale(1);
+}
+
+.glass-folder.is-open .glass-folder__file:hover {
+  border-color: var(--emerald-800);
+  z-index: 35;
+  transform: translateY(calc(-106px + var(--gf-file-i) * 52px)) translateX(2px) scale(1.02);
+}
+
+.glass-folder__file-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(27, 67, 50, 0.08);
+  color: var(--emerald-800);
+}
+
+.glass-folder--dark .glass-folder__file-icon {
+  background: rgba(200, 169, 107, 0.16);
+  color: #e9d19a;
+}
+
+.glass-folder__file-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.glass-folder__file-copy strong {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-folder__file-copy small {
+  font-size: 0.68rem;
+  color: var(--gf-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-folder__file-arrow {
+  color: var(--gf-accent);
+  flex-shrink: 0;
+}
+
+/* Front frosted-glass flap */
+.glass-folder__front {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px 16px 18px 18px;
+  overflow: hidden;
+  background: var(--gf-front-bg);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--gf-outer-border);
+  box-shadow: var(--gf-shadow);
+  transform-origin: bottom center;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+/* Subtle glass rim highlight on hover */
+.glass-folder:hover .glass-folder__front {
+  border-color: rgba(27, 67, 50, 0.24);
+  transform: perspective(900px) rotateX(-4deg);
+}
+
+.glass-folder--dark:hover .glass-folder__front {
+  border-color: rgba(217, 190, 131, 0.45);
+}
+
+.glass-folder.is-open .glass-folder__front {
+  transform: perspective(900px) rotateX(-6deg) translateY(3px);
+}
+
+/* Dynamic cursor-tracking specular glass sheen */
+.glass-folder__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--gf-mx) var(--gf-my),
+    rgba(255, 255, 255, 0.46),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  z-index: 0;
+}
+
+.glass-folder--dark .glass-folder__sheen {
+  background: radial-gradient(
+    340px circle at var(--gf-mx) var(--gf-my),
+    rgba(235, 209, 148, 0.18),
+    transparent 62%
+  );
+}
+
+.glass-folder:hover .glass-folder__sheen {
+  opacity: 1;
+}
+
+/* Faint frosted micro-dot surface grain */
+.glass-folder__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(27, 67, 50, 0.055) 0.75px, transparent 1px);
+  background-size: 12px 12px;
+  z-index: 0;
+}
+
+.glass-folder--dark .glass-folder__dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 0.75px, transparent 1px);
+}
+
+.glass-folder__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.3rem 1.15rem;
+  flex: 1;
+}
+
+.glass-folder__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.glass-folder__urdu {
+  display: block;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  margin-bottom: 4px;
+  color: var(--emerald-800);
+}
+
+.glass-folder--dark .glass-folder__urdu {
+  color: #e9d19a;
+}
+
+.glass-folder__title {
+  font-family: var(--font-display);
+  font-size: 1.52rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--gf-text);
+}
+
+.glass-folder__toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid rgba(27, 67, 50, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--emerald-900);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 200ms var(--ease-editorial), background-color 180ms ease, border-color 180ms ease;
+}
+
+.glass-folder--dark .glass-folder__toggle {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(200, 169, 107, 0.36);
+  color: #f4e2b8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.glass-folder__toggle:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--emerald-800);
+}
+
+.glass-folder--dark .glass-folder__toggle:hover {
+  background: rgba(200, 169, 107, 0.28);
+}
+
+.glass-folder.is-open .glass-folder__toggle {
+  background: var(--emerald-800);
+  color: #f9f6f0;
+  border-color: var(--emerald-800);
+}
+
+.glass-folder__tagline {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gf-accent);
+}
+
+.glass-folder__desc {
+  font-size: 0.855rem;
+  line-height: 1.58;
+  color: var(--gf-muted);
+  flex: 1;
+}
+
+.glass-folder__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.78rem;
+  border-top: 1px solid rgba(27, 67, 50, 0.1);
+}
+
+.glass-folder--dark .glass-folder__footer {
+  border-top-color: rgba(249, 246, 240, 0.12);
+}
+
+.glass-folder__footer-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gf-muted);
+}
+
+.glass-folder__cta {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.72rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-folder,
+  .glass-folder__stage,
+  .glass-folder__front,
+  .glass-folder__sheet,
+  .glass-folder__file {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

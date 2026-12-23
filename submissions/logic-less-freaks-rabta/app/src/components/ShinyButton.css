@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Shiny Button — inspired by @hyperiux/components/shiny-button
+   Rotating conic-gradient border + masked dot pattern + inner shimmer
+   Pure CSS, zero dependencies. Refined for Brex / Raycast precision craft.
+   ========================================================================== */
+
+@property --shiny-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --shiny-angle-offset {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --shiny-percent {
+  syntax: '<percentage>';
+  initial-value: 5%;
+  inherits: false;
+}
+
+@property --shiny-shine {
+  syntax: '<color>';
+  initial-value: rgba(200, 169, 107, 0.9);
+  inherits: false;
+}
+
+@keyframes shiny-border-spin {
+  to {
+    --shiny-angle: 360deg;
+  }
+}
+
+/* Base shiny button mechanics applied to all .btn and .shiny-btn */
+.btn {
+  --btn-bg: var(--emerald-900);
+  --btn-bg-subtle: var(--emerald-800);
+  --btn-fg: var(--ink-inverse);
+  --btn-highlight: #d8be85;
+  --btn-highlight-soft: rgba(255, 255, 255, 0.52);
+  --btn-dot-color: rgba(249, 246, 240, 0.34);
+  --btn-ring-shadow: 0 1px 2px rgba(16, 42, 31, 0.2), 0 8px 20px -8px rgba(16, 42, 31, 0.38);
+  --btn-inset-glow: rgba(255, 255, 255, 0.14);
+  --btn-speed: 3.8s;
+  --btn-border-width: 1.5px;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.48rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: var(--btn-border-width) solid transparent;
+  color: var(--btn-fg);
+  background:
+    linear-gradient(180deg, var(--btn-bg-subtle), var(--btn-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--shiny-angle) - var(--shiny-angle-offset)),
+        rgba(255, 255, 255, 0.08),
+        var(--btn-highlight) 8%,
+        var(--btn-highlight-soft) 16%,
+        var(--btn-highlight) 24%,
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(255, 255, 255, 0.08) 100%
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 0 var(--btn-inset-glow),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    var(--btn-ring-shadow);
+  cursor: pointer;
+  animation: shiny-border-spin var(--btn-speed) linear infinite;
+  transition:
+    transform 180ms var(--ease-editorial),
+    box-shadow 260ms var(--ease-editorial),
+    filter 220ms var(--ease-editorial),
+    color 200ms var(--ease-editorial),
+    --shiny-percent 420ms var(--ease-editorial),
+    --shiny-angle-offset 420ms var(--ease-editorial);
+}
+
+/* Masked radial dot matrix inside the button face */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, var(--btn-dot-color) 0.9px, transparent 1.15px);
+  background-size: 6px 6px;
+  opacity: 0.48;
+  -webkit-mask-image: conic-gradient(
+    from calc(var(--shiny-angle) - 20deg),
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    transparent 42%,
+    transparent 100%
+  );
+  mask-image: conic-gradient(
+    from calc(var(--shiny-angle) - 20deg),
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    transparent 42%,
+    transparent 100%
+  );
+  transition: opacity 280ms var(--ease-editorial);
+}
+
+/* Inner shimmer aura that intensifies on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 0%,
+    var(--btn-highlight-soft) 0%,
+    transparent 62%
+  );
+  opacity: 0.16;
+  transform: translateY(-20%) scale(0.95);
+  transition:
+    opacity 300ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial);
+}
+
+/* Keep icons and labels cleanly layered above sheen/dot overlays */
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  --shiny-angle-offset: 45deg;
+  --btn-speed: 2.2s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 12px 26px -10px rgba(16, 42, 31, 0.48),
+    0 0 0 1px rgba(200, 169, 107, 0.24);
+}
+
+.btn:hover:not(:disabled)::before {
+  opacity: 0.92;
+}
+
+.btn:hover:not(:disabled)::after {
+  opacity: 0.42;
+  transform: translateY(-6%) scale(1.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  animation: none;
+}
+
+/* ---------- Variants harmonized with RABTA + Brex / Raycast ---------- */
+
+/* Primary: Deep Obsidian Emerald with Antique Gold rotating conic rim */
+.btn--primary {
+  --btn-bg: #0f261c;
+  --btn-bg-subtle: #1d4635;
+  --btn-fg: #f9f6f0;
+  --btn-highlight: #d9be83;
+  --btn-highlight-soft: rgba(255, 248, 228, 0.65);
+  --btn-dot-color: rgba(235, 214, 166, 0.46);
+  --btn-inset-glow: rgba(255, 255, 255, 0.2);
+}
+
+/* Terracotta: Rich burnt sienna with warm copper/gold rim */
+.btn--terracotta {
+  --btn-bg: #78331e;
+  --btn-bg-subtle: #a14d33;
+  --btn-fg: #fdfaf6;
+  --btn-highlight: #f2c49b;
+  --btn-highlight-soft: rgba(255, 236, 214, 0.65);
+  --btn-dot-color: rgba(255, 232, 206, 0.42);
+  --btn-ring-shadow: 0 1px 2px rgba(120, 51, 30, 0.22), 0 8px 20px -8px rgba(120, 51, 30, 0.4);
+}
+
+/* Outline: Frosted Milk Glass (Raycast precision light pill) */
+.btn--outline {
+  --btn-bg: rgba(246, 242, 234, 0.88);
+  --btn-bg-subtle: rgba(255, 255, 255, 0.96);
+  --btn-fg: var(--ink-900);
+  --btn-highlight: #1b4332;
+  --btn-highlight-soft: rgba(200, 169, 107, 0.65);
+  --btn-dot-color: rgba(27, 67, 50, 0.22);
+  --btn-inset-glow: rgba(255, 255, 255, 0.95);
+  --btn-ring-shadow: 0 1px 2px rgba(16, 42, 31, 0.06), 0 6px 16px -6px rgba(16, 42, 31, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background:
+    linear-gradient(180deg, var(--btn-bg-subtle), var(--btn-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--shiny-angle) - var(--shiny-angle-offset)),
+        rgba(31, 29, 26, 0.1),
+        rgba(27, 67, 50, 0.42) 8%,
+        rgba(200, 169, 107, 0.55) 16%,
+        rgba(27, 67, 50, 0.35) 24%,
+        rgba(31, 29, 26, 0.1) 38%,
+        rgba(31, 29, 26, 0.1) 100%
+      )
+      border-box;
+}
+
+.btn--outline:hover:not(:disabled) {
+  color: var(--emerald-900);
+  --btn-bg: rgba(235, 244, 238, 0.94);
+  --btn-bg-subtle: rgba(255, 255, 255, 0.99);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 10px 22px -10px rgba(16, 42, 31, 0.24);
+}
+
+/* Outline Light: Smoked translucent glass button for dark emerald bands */
+.btn--outline-light {
+  --btn-bg: rgba(16, 42, 31, 0.62);
+  --btn-bg-subtle: rgba(255, 255, 255, 0.14);
+  --btn-fg: #f9f6f0;
+  --btn-highlight: #e5cb91;
+  --btn-highlight-soft: rgba(255, 250, 234, 0.36);
+  --btn-dot-color: rgba(255, 247, 224, 0.3);
+  --btn-inset-glow: rgba(255, 255, 255, 0.22);
+  --btn-ring-shadow: 0 2px 10px rgba(0, 0, 0, 0.22), 0 10px 24px -10px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn--outline-light::after {
+  opacity: 0.1;
+}
+
+.btn--outline-light:hover:not(:disabled) {
+  --btn-bg: rgba(255, 255, 255, 0.16);
+  --btn-bg-subtle: rgba(255, 255, 255, 0.24);
+}
+
+.btn--outline-light:hover:not(:disabled)::after {
+  opacity: 0.26;
+}
+
+/* Gold Ghost: Illuminated antique gold glass pill */
+.btn--gold-ghost {
+  --btn-bg: rgba(244, 236, 221, 0.92);
+  --btn-bg-subtle: rgba(255, 252, 244, 0.98);
+  --btn-fg: #6b5126;
+  --btn-highlight: #b88d44;
+  --btn-highlight-soft: rgba(226, 189, 118, 0.72);
+  --btn-dot-color: rgba(166, 130, 73, 0.32);
+  --btn-inset-glow: rgba(255, 255, 255, 0.95);
+  --btn-ring-shadow: 0 1px 2px rgba(135, 104, 56, 0.12), 0 8px 18px -8px rgba(135, 104, 56, 0.28);
+  background:
+    linear-gradient(180deg, var(--btn-bg-subtle), var(--btn-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--shiny-angle) - var(--shiny-angle-offset)),
+        rgba(166, 130, 73, 0.22),
+        #c89d54 10%,
+        #f2dfa8 18%,
+        #a68249 26%,
+        rgba(166, 130, 73, 0.22) 40%,
+        rgba(166, 130, 73, 0.22) 100%
+      )
+      border-box;
+}
+
+/* Danger Outline: Frosted muted crimson border */
+.btn--danger-outline {
+  --btn-bg: rgba(252, 244, 241, 0.9);
+  --btn-bg-subtle: rgba(255, 255, 255, 0.96);
+  --btn-fg: var(--error-text);
+  --btn-highlight: #b84b30;
+  --btn-highlight-soft: rgba(220, 128, 104, 0.55);
+  --btn-dot-color: rgba(140, 55, 33, 0.22);
+  --btn-inset-glow: rgba(255, 255, 255, 0.92);
+  --btn-ring-shadow: 0 1px 2px rgba(140, 55, 33, 0.08), 0 6px 14px -8px rgba(140, 55, 33, 0.22);
+  background:
+    linear-gradient(180deg, var(--btn-bg-subtle), var(--btn-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--shiny-angle) - var(--shiny-angle-offset)),
+        rgba(184, 75, 48, 0.16),
+        rgba(184, 75, 48, 0.58) 12%,
+        rgba(240, 174, 152, 0.72) 20%,
+        rgba(184, 75, 48, 0.16) 36%,
+        rgba(184, 75, 48, 0.16) 100%
+      )
+      border-box;
+}
+
+/* Compact size */
+.btn--sm {
+  padding: 0.5rem 1.05rem;
+  font-size: var(--text-xs);
+  --btn-border-width: 1.25px;
+}
+
+/* Header language toggle button gets subtle shiny treatment */
+.lang-toggle-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-800, var(--ink-700));
+  border-radius: 999px;
+  border: 1.25px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 239, 229, 0.9)) padding-box,
+    conic-gradient(
+        from var(--shiny-angle),
+        rgba(27, 67, 50, 0.14),
+        rgba(200, 169, 107, 0.58) 12%,
+        rgba(27, 67, 50, 0.32) 24%,
+        rgba(27, 67, 50, 0.14) 38%,
+        rgba(27, 67, 50, 0.14) 100%
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px -6px rgba(16, 42, 31, 0.22);
+  animation: shiny-border-spin 4.6s linear infinite;
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-editorial), color 180ms var(--ease-editorial);
+}
+
+.lang-toggle-btn:hover {
+  color: var(--emerald-900);
+  transform: translateY(-1px);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .lang-toggle-btn {
+    animation: none;
+  }
+}
