@@ -55,3 +55,6 @@ No login required.
 **Visual assets:** Locally bundled editorial illustrations and cultural imagery. Gilgit-Baltistan photograph credited to Bilal Javed Awan via Wikimedia Commons (CC BY-SA 3.0 Unported, Wiki Loves Earth 2015).
 
 **Design inspirations:** Brex, Raycast, and referenced component design concepts.
+
+**Live link**
+https://digital-pakistan-mini-hackathon-web-coral.vercel.app
