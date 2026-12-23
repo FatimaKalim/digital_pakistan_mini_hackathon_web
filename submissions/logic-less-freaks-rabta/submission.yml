@@ -3,7 +3,7 @@
 team_name:  Logic Less Freaks
 problem: 1                    
 principle: Unity
-live_url:                      
+live_url:  https://digital-pakistan-mini-hackathon-web-coral.vercel.app                    
 
 # Only list features that work. Aim for 4 to 7.
 features:
@@ -14,4 +14,4 @@ features:
   - Digital Cultural Passport
 
 # Tools you used and what for, or "none"
-ai_tools: WRITE HERE
+ai_tools: Antigravity,ChatGpt

@@ -36,17 +36,19 @@ No login required.
 
 **Technologies:**
 
-*React 19 and React DOM.
 
-*React Router DOM 7.
+- React 19 and React DOM.
 
-*Vite 8.
+- React Router DOM 7.
 
-*Lucide React (icons).
+- Vite 8.
 
-*Oxlint (code quality).
+- Lucide React (icons).
 
-*Custom CSS for styling and animations.
+- Oxlint (code quality).
+
+- Custom CSS for styling and animations.
+
 
 **Fonts:** Cormorant Garamond, Plus Jakarta Sans and Noto Nastaliq Urdu via Google Fonts.
 
